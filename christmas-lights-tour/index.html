@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Christmas Lights Tour</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; margin: 0; padding: 24px 20px 60px;
+         background: #f7f1e6; color: #222; }
+  main { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 34px; margin: 0 0 4px; }
+  p.sub { color: #666; font-size: 17px; margin: 0 0 16px; }
+  .progress { background: #e8e0cf; border-radius: 10px; height: 14px; overflow: hidden; margin: 0 0 6px; }
+  .progress > div { background: #b03030; height: 100%; width: 0%; transition: width .3s; }
+  .pcount { font-size: 15px; color: #555; margin: 0 0 14px; }
+  .controls { display: flex; gap: 10px; margin: 0 0 18px; flex-wrap: wrap; }
+  .controls button { font-size: 16px; padding: 10px 16px; border-radius: 10px;
+    border: 1px solid #c9bfa8; background: #fffdf7; color: #1a3a2a; }
+  .controls button.on { background: #1a3a2a; color: #fff; border-color: #1a3a2a; }
+  .controls button.linklike { border: none; background: none; color: #888; text-decoration: underline;
+    padding: 10px 4px; }
+  .park { background: #fffdf7; border-radius: 14px; padding: 14px 16px; margin: 0 0 12px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  .park.completed { opacity: .55; }
+  .row { display: flex; gap: 14px; align-items: flex-start; cursor: pointer; }
+  .done { width: 30px; height: 30px; margin: 2px 0 0; flex: none; accent-color: #b03030; }
+  .txt { display: flex; flex-direction: column; }
+  .pname { font-size: 22px; font-weight: 700; line-height: 1.25; }
+  .park.completed .pname { text-decoration: line-through; }
+  .paddr { font-size: 15px; color: #666; margin-top: 2px; }
+  .pnote { font-size: 15px; color: #555; margin-top: 4px; line-height: 1.4; }
+  .dist { color: #2e7d4f; font-weight: 600; }
+  .links { display: flex; gap: 18px; margin: 10px 0 0 44px; align-items: center; }
+  .links a { font-size: 17px; }
+  .mapbtn { font-size: 15px; padding: 8px 14px; border-radius: 8px; border: 1px solid #c9bfa8;
+    background: #f7f1e6; color: #1a3a2a; }
+  .pmap { margin: 12px 0 0 44px; }
+  .pmap iframe { width: 100%; height: 300px; border: 1px solid #ccc; border-radius: 12px; }
+  .note { font-size: 14px; color: #888; margin-top: 24px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🎄 Christmas Lights Tour</h1>
+  <p class="sub">North Richland Hills &amp; Mid-Cities lights. Check them off as you go.</p>
+  <p class="sub"><a href="https://add-ai-content.github.io/phone-sheets/" style="color:#1a3a2a">&larr; All phone sheets</a></p>
+  <div class="progress"><div id="bar"></div></div>
+  <p class="pcount" id="count"></p>
+  <div class="controls">
+    <button type="button" id="nearbtn">Nearest first</button>
+    <button type="button" id="resetbtn" class="linklike">reset progress</button>
+  </div>
+  <div id="parks">
+    <article class="park" data-id="four-sixes" data-lat="32.8717" data-lng="-97.22865">
+      <label class="row">
+        <input type="checkbox" class="done" aria-label="Mark Four Sixes Ranch Road seen">
+        <span class="txt">
+          <span class="pname">Four Sixes Ranch Road</span>
+          <span class="paddr">7112 Four Sixes Ranch Road, North Richland Hills, TX 76182<span class="dist"></span></span>
+          <span class="pnote">The one that started this tour — 10,000+ lights, on 5 PM–1 AM nightly through New Year's. North Pole mailbox for kids' letters to Santa. Santa visits 6–8:30 PM on Fri Dec 11, Sat Dec 19, Tue Dec 22 & Wed Dec 23.</span>
+        </span>
+      </label>
+      <div class="links">
+        <a href="https://www.google.com/maps/dir/?api=1&destination=7112%20Four%20Sixes%20Ranch%20Road%2C%20North%20Richland%20Hills%2C%20TX%2076182&travelmode=driving">Maps from here</a>
+        <button type="button" class="mapbtn">Map</button>
+      </div>
+      <div class="pmap" hidden>
+        <iframe title="Map of Four Sixes Ranch Road" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          data-src="https://maps.google.com/maps?q=32.8717,-97.22865&amp;z=16&amp;output=embed"></iframe>
+      </div>
+    </article>
+    <article class="park" data-id="christmas-on-bursey" data-lat="32.89206" data-lng="-97.22498">
+      <label class="row">
+        <input type="checkbox" class="done" aria-label="Mark Christmas on Bursey seen">
+        <span class="txt">
+          <span class="pname">Christmas on Bursey</span>
+          <span class="paddr">7312 Bursey Road, North Richland Hills, TX 76182<span class="dist"></span></span>
+          <span class="pnote">Music-synced home show with a jukebox — visitors pick the next song. Mailbox for letters to Santa. 5–10 PM Sun–Thu, 5–11 PM Fri–Sat.</span>
+        </span>
+      </label>
+      <div class="links">
+        <a href="https://www.google.com/maps/dir/?api=1&destination=7312%20Bursey%20Road%2C%20North%20Richland%20Hills%2C%20TX%2076182&travelmode=driving">Maps from here</a>
+        <button type="button" class="mapbtn">Map</button>
+      </div>
+      <div class="pmap" hidden>
+        <iframe title="Map of Christmas on Bursey" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          data-src="https://maps.google.com/maps?q=32.89206,-97.22498&amp;z=16&amp;output=embed"></iframe>
+      </div>
+    </article>
+    <article class="park" data-id="lost-maple" data-lat="32.89989" data-lng="-97.2062">
+      <label class="row">
+        <input type="checkbox" class="done" aria-label="Mark Lost Maple Drive Lights seen">
+        <span class="txt">
+          <span class="pname">Lost Maple Drive Lights</span>
+          <span class="paddr">8132 Lost Maple Drive, North Richland Hills, TX 76182<span class="dist"></span></span>
+          <span class="pnote">Synchronized light show listed in area roundups for a decade, and a past winner in the city's own Christmas lighting contest. Nightly 5:45–10 PM.</span>
+        </span>
+      </label>
+      <div class="links">
+        <a href="https://www.google.com/maps/dir/?api=1&destination=8132%20Lost%20Maple%20Drive%2C%20North%20Richland%20Hills%2C%20TX%2076182&travelmode=driving">Maps from here</a>
+        <button type="button" class="mapbtn">Map</button>
+      </div>
+      <div class="pmap" hidden>
+        <iframe title="Map of Lost Maple Drive Lights" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          data-src="https://maps.google.com/maps?q=32.89989,-97.2062&amp;z=16&amp;output=embed"></iframe>
+      </div>
+    </article>
+    <article class="park" data-id="harper-court" data-lat="32.9048" data-lng="-97.25085">
+      <label class="row">
+        <input type="checkbox" class="done" aria-label="Mark Harper Court Lights seen">
+        <span class="txt">
+          <span class="pname">Harper Court Lights</span>
+          <span class="paddr">Harper Court, Keller, TX 76248<span class="dist"></span></span>
+          <span class="pnote">A whole cul-de-sac in Harper's Glen runs a coordinated light-and-music show — a winner in Keller's 2025 decorating contest. Nightly 6–11 PM.</span>
+        </span>
+      </label>
+      <div class="links">
+        <a href="https://www.google.com/maps/dir/?api=1&destination=Harper%20Court%2C%20Keller%2C%20TX%2076248&travelmode=driving">Maps from here</a>
+        <button type="button" class="mapbtn">Map</button>
+      </div>
+      <div class="pmap" hidden>
+        <iframe title="Map of Harper Court Lights" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          data-src="https://maps.google.com/maps?q=32.9048,-97.25085&amp;z=16&amp;output=embed"></iframe>
+      </div>
+    </article>
+    <article class="park" data-id="stormy-plaza-tree" data-lat="32.8544" data-lng="-97.1926">
+      <label class="row">
+        <input type="checkbox" class="done" aria-label="Mark NRH Christmas Tree — Stormy Plaza seen">
+        <span class="txt">
+          <span class="pname">NRH Christmas Tree — Stormy Plaza</span>
+          <span class="paddr">9010 Grand Avenue, North Richland Hills, TX 76180<span class="dist"></span></span>
+          <span class="pnote">The city's 46-foot tree (lighting Thu Dec 3, 6 PM). After that, lights stay up nightly along Grand & Hawk avenues through Jan 3. Free.</span>
+        </span>
+      </label>
+      <div class="links">
+        <a href="https://www.google.com/maps/dir/?api=1&destination=9010%20Grand%20Avenue%2C%20North%20Richland%20Hills%2C%20TX%2076180&travelmode=driving">Maps from here</a>
+        <button type="button" class="mapbtn">Map</button>
+      </div>
+      <div class="pmap" hidden>
+        <iframe title="Map of NRH Christmas Tree — Stormy Plaza" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          data-src="https://maps.google.com/maps?q=32.8544,-97.1926&amp;z=16&amp;output=embed"></iframe>
+      </div>
+    </article>
+    <article class="park" data-id="diamond-loch-grinch" data-lat="32.82367" data-lng="-97.24951">
+      <label class="row">
+        <input type="checkbox" class="done" aria-label="Mark Diamond Loch Grinch Lights seen">
+        <span class="txt">
+          <span class="pname">Diamond Loch Grinch Lights</span>
+          <span class="paddr">6217 Windsor Court, North Richland Hills, TX 76180<span class="dist"></span></span>
+          <span class="pnote">Whoville in a cul-de-sac: two synced shows and a street-wide Grinch theme — the Grinch himself sometimes appears. 5:30–11 PM through Jan 1. Enter from Glenview Dr and follow the posted traffic flow.</span>
+        </span>
+      </label>
+      <div class="links">
+        <a href="https://www.google.com/maps/dir/?api=1&destination=6217%20Windsor%20Court%2C%20North%20Richland%20Hills%2C%20TX%2076180&travelmode=driving">Maps from here</a>
+        <button type="button" class="mapbtn">Map</button>
+      </div>
+      <div class="pmap" hidden>
+        <iframe title="Map of Diamond Loch Grinch Lights" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          data-src="https://maps.google.com/maps?q=32.82367,-97.24951&amp;z=16&amp;output=embed"></iframe>
+      </div>
+    </article>
+    <article class="park" data-id="curry-christmas-chaos" data-lat="32.81313" data-lng="-97.26108">
+      <label class="row">
+        <input type="checkbox" class="done" aria-label="Mark Curry Christmas Chaos seen">
+        <span class="txt">
+          <span class="pname">Curry Christmas Chaos</span>
+          <span class="paddr">Reeves Street & Webster Street, North Richland Hills, TX 76117<span class="dist"></span></span>
+          <span class="pnote">Three neighboring houses on Reeves St team up for one joint show instead of decorating solo. Nightly 6–11 PM.</span>
+        </span>
+      </label>
+      <div class="links">
+        <a href="https://www.google.com/maps/dir/?api=1&destination=Reeves%20Street%20%26%20Webster%20Street%2C%20North%20Richland%20Hills%2C%20TX%2076117&travelmode=driving">Maps from here</a>
+        <button type="button" class="mapbtn">Map</button>
+      </div>
+      <div class="pmap" hidden>
+        <iframe title="Map of Curry Christmas Chaos" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          data-src="https://maps.google.com/maps?q=32.81313,-97.26108&amp;z=16&amp;output=embed"></iframe>
+      </div>
+    </article>
+    <article class="park" data-id="interlochen" data-lat="32.75179" data-lng="-97.152247">
+      <label class="row">
+        <input type="checkbox" class="done" aria-label="Mark Interlochen Lights — Arlington seen">
+        <span class="txt">
+          <span class="pname">Interlochen Lights — Arlington</span>
+          <span class="paddr">Westwood Drive & Randol Mill Road, Arlington, TX 76012<span class="dist"></span></span>
+          <span class="pnote">The big one: about 200 homes on a two-mile drive, 50 years running. Dec 13–25 only, 6–10 PM, free. Every car enters at Westwood & Randol Mill — police direct traffic, and weeknights are far calmer.</span>
+        </span>
+      </label>
+      <div class="links">
+        <a href="https://www.google.com/maps/dir/?api=1&destination=Westwood%20Drive%20%26%20Randol%20Mill%20Road%2C%20Arlington%2C%20TX%2076012&travelmode=driving">Maps from here</a>
+        <button type="button" class="mapbtn">Map</button>
+      </div>
+      <div class="pmap" hidden>
+        <iframe title="Map of Interlochen Lights — Arlington" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          data-src="https://maps.google.com/maps?q=32.75179,-97.152247&amp;z=16&amp;output=embed"></iframe>
+      </div>
+    </article>
+    <article class="park" data-id="prairie-lights" data-lat="32.63771" data-lng="-97.04136">
+      <label class="row">
+        <input type="checkbox" class="done" aria-label="Mark Prairie Lights — Grand Prairie seen">
+        <span class="txt">
+          <span class="pname">Prairie Lights — Grand Prairie</span>
+          <span class="paddr">5610 Lake Ridge Parkway, Grand Prairie, TX 75052<span class="dist"></span></span>
+          <span class="pnote">Two miles of drive-through lights at Lynn Creek Park on Joe Pool Lake, with a walk-through Holiday Village at the halfway point. Nightly Nov 26–Dec 31, 6–10 PM. $50 per car — $35 for Nov 30–Dec 4 if you book online with code EARLY26.</span>
+        </span>
+      </label>
+      <div class="links">
+        <a href="https://www.google.com/maps/dir/?api=1&destination=5610%20Lake%20Ridge%20Parkway%2C%20Grand%20Prairie%2C%20TX%2075052&travelmode=driving">Maps from here</a>
+        <button type="button" class="mapbtn">Map</button>
+      </div>
+      <div class="pmap" hidden>
+        <iframe title="Map of Prairie Lights — Grand Prairie" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          data-src="https://maps.google.com/maps?q=32.63771,-97.04136&amp;z=16&amp;output=embed"></iframe>
+      </div>
+    </article>
+    <article class="park" data-id="gift-of-lights-tms" data-lat="33.03311" data-lng="-97.28389">
+      <label class="row">
+        <input type="checkbox" class="done" aria-label="Mark Gift of Lights — Texas Motor Speedway seen">
+        <span class="txt">
+          <span class="pname">Gift of Lights — Texas Motor Speedway</span>
+          <span class="paddr">3545 Lone Star Circle, Fort Worth, TX 76177<span class="dist"></span></span>
+          <span class="pnote">Drive-through light show around the Speedway. Nightly Nov 26–Jan 3. Ticketed per car.</span>
+        </span>
+      </label>
+      <div class="links">
+        <a href="https://www.google.com/maps/dir/?api=1&destination=3545%20Lone%20Star%20Circle%2C%20Fort%20Worth%2C%20TX%2076177&travelmode=driving">Maps from here</a>
+        <button type="button" class="mapbtn">Map</button>
+      </div>
+      <div class="pmap" hidden>
+        <iframe title="Map of Gift of Lights — Texas Motor Speedway" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          data-src="https://maps.google.com/maps?q=33.03311,-97.28389&amp;z=16&amp;output=embed"></iframe>
+      </div>
+    </article>
+  </div>
+  <p class="note">Progress is saved on this device. "Nearest first" uses your location
+  just to sort — nothing leaves your phone.</p>
+  <p class="note">Hours are as posted for the 2026 season. Home displays are run by
+  neighbors, so a dark house on a given night is just a night off — try again another evening.</p>
+<script>
+const STORE = "christmas-lights-tour-v1";
+const TOTAL = 10;
+let state = {};
+try { state = JSON.parse(localStorage.getItem(STORE) || "{}"); } catch (e) { state = {}; }
+let nearMode = false;
+let userPos = null;
+
+const parksEl = document.getElementById("parks");
+const articles = Array.from(parksEl.querySelectorAll(".park"));
+
+function save() {
+  try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {}
+}
+
+function haversineMi(lat1, lon1, lat2, lon2) {
+  const R = 3958.8, t = Math.PI / 180;
+  const dLat = (lat2 - lat1) * t, dLon = (lon2 - lon1) * t;
+  const a = Math.sin(dLat / 2) ** 2 +
+            Math.cos(lat1 * t) * Math.cos(lat2 * t) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(a));
+}
+
+function render() {
+  const done = articles.filter(a => state[a.dataset.id]);
+  const todo = articles.filter(a => !state[a.dataset.id]);
+  if (nearMode && userPos) {
+    todo.forEach(a => {
+      const d = haversineMi(userPos.lat, userPos.lon,
+        parseFloat(a.dataset.lat), parseFloat(a.dataset.lng));
+      a._dist = d;
+      a.querySelector(".dist").textContent = " · " + d.toFixed(1) + " mi";
+    });
+    todo.sort((a, b) => a._dist - b._dist);
+  } else {
+    todo.forEach(a => a.querySelector(".dist").textContent = "");
+  }
+  done.forEach(a => a.querySelector(".dist").textContent = "");
+  parksEl.replaceChildren(...todo, ...done);
+  articles.forEach(a => {
+    const isDone = !!state[a.dataset.id];
+    a.classList.toggle("completed", isDone);
+    a.querySelector(".done").checked = isDone;
+  });
+  const n = done.length;
+  document.getElementById("bar").style.width = (100 * n / TOTAL) + "%";
+  document.getElementById("count").textContent = n + " of " + TOTAL + " seen";
+}
+
+articles.forEach(a => {
+  const id = a.dataset.id;
+  a.querySelector(".done").addEventListener("change", ev => {
+    if (ev.target.checked) state[id] = true; else delete state[id];
+    save(); render();
+  });
+  const btn = a.querySelector(".mapbtn");
+  const wrap = a.querySelector(".pmap");
+  const frame = wrap.querySelector("iframe");
+  btn.addEventListener("click", () => {
+    const open = wrap.hidden;
+    wrap.hidden = !open;
+    btn.textContent = open ? "Hide map" : "Map";
+    if (open && !frame.src) frame.src = frame.dataset.src;
+  });
+});
+
+document.getElementById("nearbtn").addEventListener("click", ev => {
+  if (nearMode) { nearMode = false; ev.target.classList.remove("on"); render(); return; }
+  if (!navigator.geolocation) {
+    ev.target.textContent = "Location unavailable";
+    return;
+  }
+  ev.target.textContent = "Locating…";
+  navigator.geolocation.getCurrentPosition(pos => {
+    userPos = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+    nearMode = true;
+    ev.target.textContent = "Nearest first ✓";
+    ev.target.classList.add("on");
+    render();
+  }, () => {
+    ev.target.textContent = "Nearest first";
+  }, { timeout: 10000 });
+});
+
+document.getElementById("resetbtn").addEventListener("click", () => {
+  if (confirm("Clear all tour progress on this device?")) {
+    state = {}; save(); render();
+  }
+});
+
+render();
+</script>
+</main>
+</body>
+</html>
